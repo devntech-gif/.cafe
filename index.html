@@ -5,9 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
     <title>✦ The Royal Cafe | Premium</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <style>
-        /* ───── RESET ───── */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body {
@@ -20,13 +19,12 @@
         }
         .container { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
 
-        /* ═══ DARK MULTICOLOR AURORA BACKGROUND ═══ */
         body::before {
             content: '';
             position: fixed;
             inset: 0;
             z-index: -2;
-            background: linear-gradient(135deg, #0a0806 0%, #1a0e08 15%, #0d0a1a 30%, #1a0a12 45%, #0a0a14 60%, #1a0e08 80%, #0a0806 100%);
+            background: linear-gradient(135deg, #0a0806 0%, #1a0e08 20%, #0d0a1a 40%, #1a0a12 60%, #0a0a14 80%, #1a0e08 100%);
             background-size: 500% 500%;
             animation: auroraBg 14s ease-in-out infinite;
         }
@@ -36,34 +34,36 @@
             inset: 0;
             z-index: -1;
             background: 
-                radial-gradient(ellipse at 10% 40%, rgba(212, 164, 87, 0.07) 0%, transparent 50%),
+                radial-gradient(ellipse at 15% 40%, rgba(212, 164, 87, 0.08) 0%, transparent 50%),
                 radial-gradient(ellipse at 85% 25%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
                 radial-gradient(ellipse at 50% 85%, rgba(6, 182, 212, 0.05) 0%, transparent 50%),
-                radial-gradient(ellipse at 70% 60%, rgba(236, 72, 153, 0.05) 0%, transparent 50%),
-                radial-gradient(ellipse at 25% 70%, rgba(34, 211, 238, 0.04) 0%, transparent 50%),
-                radial-gradient(ellipse at 60% 20%, rgba(168, 85, 247, 0.05) 0%, transparent 50%);
+                radial-gradient(ellipse at 70% 60%, rgba(236, 72, 153, 0.04) 0%, transparent 50%);
             background-size: 250% 250%;
             animation: auroraGlow 18s ease-in-out infinite alternate;
             pointer-events: none;
         }
         @keyframes auroraBg {
-            0% { background-position: 0% 50%; }
-            20% { background-position: 100% 50%; }
-            40% { background-position: 50% 100%; }
-            60% { background-position: 0% 50%; }
-            80% { background-position: 100% 0%; }
-            100% { background-position: 50% 50%; }
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 50% 100%; }
+            75% { background-position: 0% 50%; }
         }
         @keyframes auroraGlow {
             0% { background-position: 0% 0%; opacity: 0.5; }
-            20% { background-position: 100% 20%; opacity: 0.8; }
-            40% { background-position: 30% 100%; opacity: 0.6; }
-            60% { background-position: 80% 0%; opacity: 0.9; }
-            80% { background-position: 20% 80%; opacity: 0.5; }
-            100% { background-position: 100% 50%; opacity: 0.7; }
+            33% { background-position: 100% 30%; opacity: 0.8; }
+            66% { background-position: 30% 100%; opacity: 0.6; }
+            100% { background-position: 80% 0%; opacity: 0.7; }
         }
 
-        /* ───── LOADER ───── */
+        @keyframes foodGlow {
+            0%, 100% { filter: drop-shadow(0 0 15px rgba(212, 164, 87, 0.2)) brightness(1); }
+            50% { filter: drop-shadow(0 0 35px rgba(212, 164, 87, 0.5)) brightness(1.05); }
+        }
+        @keyframes pulseRing {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+        }
+
         #loader {
             position: fixed;
             inset: 0;
@@ -125,7 +125,6 @@
         }
         @keyframes loadProgress { 0% { width: 0%; } 100% { width: 100%; } }
 
-        /* ───── PARTICLES ───── */
         .particles {
             position: fixed;
             inset: 0;
@@ -148,7 +147,6 @@
             100% { transform: translateY(-10vh) rotate(720deg) scale(1); opacity: 0; }
         }
 
-        /* ───── ANIMATIONS ───── */
         @keyframes fadeUp { 0% { opacity: 0; transform: translateY(40px); } 100% { opacity: 1; transform: translateY(0); } }
         @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
         @keyframes zoomIn { 0% { opacity: 0; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); } }
@@ -160,8 +158,6 @@
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
-
-        /* ═══ DARK RAINBOW BORDER ANIMATION ═══ */
         @keyframes rainbowBorder {
             0% { border-color: #d4a457; box-shadow: 0 0 20px rgba(212, 164, 87, 0.12); }
             20% { border-color: #8b5cf6; box-shadow: 0 0 25px rgba(139, 92, 246, 0.15); }
@@ -170,17 +166,27 @@
             80% { border-color: #ec4899; box-shadow: 0 0 25px rgba(236, 72, 153, 0.15); }
             100% { border-color: #d4a457; box-shadow: 0 0 20px rgba(212, 164, 87, 0.12); }
         }
-
-        /* ═══ COSMIC AURORA HEADING ANIMATION ═══ */
         @keyframes cosmicAurora {
-            0% { background-position: 0% 50%; }
+            0%, 100% { background-position: 0% 50%; }
             25% { background-position: 100% 50%; }
             50% { background-position: 0% 50%; }
             75% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
         }
 
-        /* ───── BUTTONS ───── */
+        .animate-fadeUp { animation: fadeUp 1s ease forwards; }
+        .animate-fadeIn { animation: fadeIn 1.2s ease forwards; }
+        .animate-zoomIn { animation: zoomIn 0.9s ease forwards; }
+        .animate-slideLeft { animation: slideInLeft 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+        .animate-float { animation: floatY 4s ease-in-out infinite; }
+        .animate-scalePulse { animation: scalePulse 3s ease-in-out infinite; }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.25s; }
+        .delay-3 { animation-delay: 0.45s; }
+        .delay-4 { animation-delay: 0.65s; }
+        .delay-5 { animation-delay: 0.85s; }
+        .delay-6 { animation-delay: 1.05s; }
+
         .btn-gold {
             display: inline-flex;
             align-items: center;
@@ -192,7 +198,7 @@
             padding: 14px 32px;
             border-radius: 50px;
             font-weight: 600;
-            font-size: clamp(0.85rem, 2.2vw, 1rem);
+            font-size: clamp(0.85rem, 2vw, 1rem);
             border: none;
             text-decoration: none;
             transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -227,7 +233,7 @@
             padding: 14px 32px;
             border-radius: 50px;
             font-weight: 600;
-            font-size: clamp(0.85rem, 2.2vw, 1rem);
+            font-size: clamp(0.85rem, 2vw, 1rem);
             border: 1.5px solid #d4a457;
             text-decoration: none;
             transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -247,7 +253,6 @@
         .btn-outline-gold:hover { color: #fff; transform: translateY(-2px) scale(1.02); box-shadow: 0 10px 30px rgba(184, 134, 61, 0.2); }
         .btn-outline-gold:hover span, .btn-outline-gold:hover i { position: relative; z-index: 1; }
 
-        /* ───── HERO ───── */
         .hero {
             position: relative;
             min-height: 100vh;
@@ -258,33 +263,50 @@
             padding: 30px 0;
             z-index: 1;
         }
+        
+        /* ─── REST.JPG BACKGROUND IMAGE ─── */
+        .hero-bg-image {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background-image: url('rest.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            filter: blur(2px) brightness(0.7);
+            transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        /* ─── HOVER PE CLEAR HO JAAYE ─── */
+        .hero:hover .hero-bg-image {
+            opacity: 0.5;
+            filter: blur(1px) brightness(0.9);
+        }
+        .hero-bg-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(10,8,6,0.2) 0%, rgba(10,8,6,0.1) 100%);
+}
+        
         .hero-bg-glow {
             position: absolute;
             width: 400px;
             height: 400px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(212, 164, 87, 0.05), transparent 70%);
+            background: radial-gradient(circle, rgba(212, 164, 87, 0.06), transparent 70%);
             top: -200px;
             right: -100px;
             animation: floatY 8s ease-in-out infinite;
             pointer-events: none;
+            z-index: 0;
         }
-        .hero-bg-glow:nth-child(2) {
+        .hero-bg-glow:nth-child(3) {
             width: 300px;
             height: 300px;
             bottom: -150px;
             left: -80px;
             top: auto;
             animation-delay: 3s;
-        }
-        .hero-bg-glow:nth-child(3) {
-            width: 200px;
-            height: 200px;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: radial-gradient(circle, rgba(212, 164, 87, 0.03), transparent 70%);
-            animation: scalePulse 6s ease-in-out infinite;
         }
 
         .hero .container {
@@ -298,17 +320,17 @@
             text-align: center;
         }
         .hero-content .tagline {
-            font-size: clamp(0.6rem, 1.6vw, 0.75rem);
+            font-size: clamp(0.55rem, 1.6vw, 0.75rem);
             text-transform: uppercase;
             letter-spacing: 4px;
             color: #d4a457;
             font-weight: 500;
             margin-bottom: 8px;
-            opacity: 0.8;
+            opacity: 0.9;
         }
         .hero-content h1 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(2.4rem, 8vw, 4.5rem);
+            font-size: clamp(2.2rem, 8vw, 4.5rem);
             font-weight: 900;
             line-height: 1.05;
             color: #f5ede5;
@@ -325,8 +347,8 @@
             display: inline-block;
         }
         .hero-content .desc {
-            font-size: clamp(0.9rem, 2vw, 1.05rem);
-            color: #b7a394;
+            font-size: clamp(0.85rem, 2vw, 1.05rem);
+            color: #d0c0b0;
             max-width: 500px;
             margin: 12px auto 24px;
             line-height: 1.6;
@@ -335,30 +357,142 @@
         .rating-badge {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-            background: rgba(255, 255, 255, 0.04);
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.06);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 215, 0, 0.08);
-            padding: 8px 18px 8px 14px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            padding: 8px 16px 8px 12px;
             border-radius: 100px;
             margin-bottom: 16px;
             flex-wrap: wrap;
             justify-content: center;
         }
-        .rating-badge .stars { color: #fbbf24; font-size: clamp(0.8rem, 1.8vw, 1rem); letter-spacing: 2px; }
-        .rating-badge .num { color: #f5ede5; font-weight: 700; font-size: clamp(0.85rem, 1.8vw, 1.05rem); }
-        .rating-badge .reviews { color: #a08878; font-size: clamp(0.65rem, 1.4vw, 0.8rem); }
+        .rating-badge .stars { color: #fbbf24; font-size: clamp(0.75rem, 1.8vw, 1rem); letter-spacing: 2px; }
+        .rating-badge .num { color: #f5ede5; font-weight: 700; font-size: clamp(0.8rem, 1.8vw, 1.05rem); }
+        .rating-badge .reviews { color: #a08878; font-size: clamp(0.6rem, 1.4vw, 0.8rem); }
 
-        .hero-content .hero-buttons {
+        .hero-buttons {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
             justify-content: center;
         }
 
-        /* ═══ HERO CARD ═══ */
+        .food-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin: 30px 0 20px;
+        }
+        .food-item {
+            position: relative;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 16px 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .food-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: radial-gradient(circle at center, rgba(212, 164, 87, 0.08), transparent 70%);
+            opacity: 0;
+            transition: 0.5s;
+            z-index: 0;
+        }
+        .food-item:hover::before { opacity: 1; }
+        .food-item:hover {
+            transform: translateY(-8px) scale(1.04);
+            border-color: rgba(212, 164, 87, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        .food-item .food-img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: 0.5s;
+            animation: foodGlow 3s ease-in-out infinite;
+        }
+        .food-item:hover .food-img { transform: scale(1.05); }
+        .food-item .food-name {
+            font-weight: 500;
+            font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+            color: #f5ede5;
+            position: relative;
+            z-index: 1;
+        }
+        .food-item .food-price {
+            font-weight: 700;
+            color: #d4a457;
+            font-size: clamp(0.65rem, 1.2vw, 0.75rem);
+            position: relative;
+            z-index: 1;
+        }
+        .food-item .glow-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            border-radius: 20px;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 164, 87, 0.03), transparent 70%);
+            animation: pulseRing 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .food-item:nth-child(1) .food-img { animation-delay: 0s; }
+        .food-item:nth-child(2) .food-img { animation-delay: 0.5s; }
+        .food-item:nth-child(3) .food-img { animation-delay: 1s; }
+        .food-item:nth-child(4) .food-img { animation-delay: 1.5s; }
+        .food-item:nth-child(5) .food-img { animation-delay: 2s; }
+        .food-item:nth-child(6) .food-img { animation-delay: 2.5s; }
+        .food-item:nth-child(1) .glow-ring { animation-delay: 0s; }
+        .food-item:nth-child(2) .glow-ring { animation-delay: 0.5s; }
+        .food-item:nth-child(3) .glow-ring { animation-delay: 1s; }
+        .food-item:nth-child(4) .glow-ring { animation-delay: 1.5s; }
+        .food-item:nth-child(5) .glow-ring { animation-delay: 2s; }
+        .food-item:nth-child(6) .glow-ring { animation-delay: 2.5s; }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 999999;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 0 60px rgba(212,164,87,0.2);
+            animation: zoomIn 0.4s ease forwards;
+        }
+        .lightbox .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 3rem;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 10;
+        }
+        .lightbox .close-btn:hover { transform: rotate(90deg); color: #d4a457; }
+
         .hero-card {
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(255, 255, 255, 0.04);
             backdrop-filter: blur(16px);
             border: 3px solid #d4a457;
             border-radius: 28px;
@@ -372,7 +506,7 @@
         }
         .hero-card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7), 0 0 40px rgba(212, 164, 87, 0.05);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7);
         }
         .hero-card .info-line {
             display: flex;
@@ -388,7 +522,7 @@
         .hero-card .info-line i {
             width: 28px;
             color: #d4a457;
-            font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+            font-size: clamp(0.85rem, 1.8vw, 1.1rem);
             text-align: center;
             transition: 0.3s;
             flex-shrink: 0;
@@ -396,14 +530,14 @@
         .hero-card .info-line:hover i { transform: scale(1.15) rotate(-5deg); }
         .hero-card .info-line .label {
             color: #b7a394;
-            font-size: clamp(0.7rem, 1.4vw, 0.8rem);
+            font-size: clamp(0.65rem, 1.4vw, 0.8rem);
             font-weight: 400;
-            min-width: 55px;
+            min-width: 50px;
         }
         .hero-card .info-line .value {
             color: #f5ede5;
             font-weight: 500;
-            font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+            font-size: clamp(0.7rem, 1.5vw, 0.9rem);
             text-align: left;
         }
         .hero-card .price-tag {
@@ -415,13 +549,12 @@
             border: 1px solid rgba(184, 134, 61, 0.1);
             color: #d4a457;
             font-weight: 700;
-            font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+            font-size: clamp(0.9rem, 2.2vw, 1.1rem);
             letter-spacing: 0.3px;
         }
 
-        /* ───── SECTION ───── */
         .section-label {
-            font-size: clamp(0.55rem, 1.3vw, 0.65rem);
+            font-size: clamp(0.5rem, 1.3vw, 0.65rem);
             text-transform: uppercase;
             letter-spacing: 4px;
             color: #d4a457;
@@ -431,7 +564,7 @@
         }
         .section-title {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-size: clamp(1.6rem, 5vw, 2.8rem);
             font-weight: 800;
             line-height: 1.15;
             color: #f5ede5;
@@ -445,25 +578,23 @@
             animation: cosmicAurora 6s ease-in-out infinite;
         }
 
-        /* ───── MENU ───── */
         .menu-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            grid-template-columns: 1fr;
+            gap: 14px;
             margin: 24px 0 8px;
         }
         .menu-item {
             background: rgba(255, 255, 255, 0.04);
             backdrop-filter: blur(10px);
-            padding: 14px 16px;
+            padding: 12px 16px;
             border-radius: 18px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            gap: 14px;
             border: 1px solid rgba(255, 255, 255, 0.06);
             transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             cursor: default;
-            gap: 8px;
         }
         .menu-item:hover {
             border-color: rgba(212, 164, 87, 0.3);
@@ -472,20 +603,43 @@
             background: rgba(255, 255, 255, 0.07);
         }
         .menu-item:active { transform: scale(0.97); }
-        .menu-item .name { font-weight: 500; color: #f5ede5; font-size: clamp(0.8rem, 1.6vw, 0.9rem); }
-        .menu-item .price {
+        .menu-item .menu-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            flex-shrink: 0;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+        .menu-item:hover .menu-img { transform: scale(1.08); }
+        .menu-item .menu-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .menu-item .menu-name {
+            font-weight: 500;
+            color: #f5ede5;
+            font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+        }
+        .menu-item .menu-desc {
+            font-size: clamp(0.6rem, 1.2vw, 0.7rem);
+            color: #a08878;
+        }
+        .menu-item .menu-price {
             font-weight: 700;
             color: #d4a457;
             background: rgba(184, 134, 61, 0.12);
-            padding: 3px 12px;
+            padding: 4px 14px;
             border-radius: 30px;
             font-size: clamp(0.7rem, 1.4vw, 0.8rem);
+            flex-shrink: 0;
         }
 
-        /* ───── FEATURES ───── */
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
             gap: 10px;
             margin: 20px 0 8px;
         }
@@ -497,7 +651,7 @@
             text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.06);
             font-weight: 500;
-            font-size: clamp(0.7rem, 1.4vw, 0.8rem);
+            font-size: clamp(0.65rem, 1.4vw, 0.8rem);
             color: #e8ddd2;
             transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
@@ -509,7 +663,6 @@
             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
         }
 
-        /* ───── INFO GRID ───── */
         .info-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -531,7 +684,7 @@
         }
         .info-card h3 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.2rem, 3vw, 1.4rem);
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
             margin-bottom: 14px;
             font-weight: 700;
             color: #f5ede5;
@@ -544,7 +697,7 @@
             padding: 8px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.04);
             color: #cbb6a6;
-            font-size: clamp(0.8rem, 1.6vw, 0.9rem);
+            font-size: clamp(0.75rem, 1.6vw, 0.9rem);
             transition: 0.3s;
         }
         .info-card .detail:hover { padding-left: 6px; }
@@ -552,7 +705,7 @@
         .info-card .detail i {
             width: 24px;
             color: #d4a457;
-            font-size: clamp(0.85rem, 1.6vw, 1rem);
+            font-size: clamp(0.8rem, 1.6vw, 1rem);
             text-align: center;
             flex-shrink: 0;
         }
@@ -565,7 +718,7 @@
         .info-card .detail a:hover { color: #d4a457; }
         .map-box {
             background: rgba(255, 255, 255, 0.04);
-            height: 140px;
+            height: 130px;
             border-radius: 16px;
             margin-top: 14px;
             display: flex;
@@ -574,16 +727,15 @@
             background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23d4a457" width="44px" height="44px"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>');
             background-repeat: no-repeat;
             background-position: center;
-            background-size: 40px;
+            background-size: 36px;
         }
 
-        /* ───── ORDER SECTION ───── */
         .order-wrap {
             background: linear-gradient(135deg, #1f130c, #2d1a10, #1f130c);
             background-size: 200% 200%;
             animation: gradientShift 6s ease-in-out infinite;
             border-radius: 28px;
-            padding: 32px 24px;
+            padding: 28px 20px;
             margin: 32px 0 16px;
             display: flex;
             flex-wrap: wrap;
@@ -595,11 +747,11 @@
         }
         .order-wrap .left h2 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+            font-size: clamp(1.5rem, 4.5vw, 2.2rem);
             font-weight: 700;
             color: #f5ede5;
         }
-        .order-wrap .left p { color: #b7a394; margin-top: 4px; font-size: clamp(0.8rem, 1.6vw, 0.9rem); }
+        .order-wrap .left p { color: #b7a394; margin-top: 4px; font-size: clamp(0.75rem, 1.6vw, 0.9rem); }
         .order-wrap .btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
         .order-wrap .btns a {
             background: rgba(255, 255, 255, 0.05);
@@ -610,7 +762,7 @@
             border-radius: 50px;
             text-decoration: none;
             font-weight: 500;
-            font-size: clamp(0.75rem, 1.6vw, 0.85rem);
+            font-size: clamp(0.7rem, 1.6vw, 0.85rem);
             display: inline-flex;
             align-items: center;
             gap: 10px;
@@ -625,18 +777,16 @@
         .order-wrap .btns a i { color: #d4a457; }
         .order-wrap .btns a:hover i { color: #fff; }
 
-        /* ───── FOOTER ───── */
         .footer {
             padding: 30px 0 20px;
             text-align: center;
             border-top: 1px solid rgba(255, 255, 255, 0.04);
             margin-top: 30px;
             color: #8a7a6a;
-            font-size: clamp(0.7rem, 1.4vw, 0.8rem);
+            font-size: clamp(0.65rem, 1.4vw, 0.8rem);
         }
         .footer i { color: #d4a457; margin: 0 4px; }
 
-        /* ───── SCROLL REVEAL ───── */
         .reveal {
             opacity: 0;
             transform: translateY(50px);
@@ -647,7 +797,6 @@
             transform: translateY(0);
         }
 
-        /* ───── RESPONSIVE ───── */
         @media (min-width: 768px) {
             .hero .container {
                 grid-template-columns: 1fr 1fr;
@@ -655,13 +804,14 @@
                 gap: 40px;
             }
             .hero-content .desc { margin: 16px 0 28px; }
-            .hero-content .hero-buttons { justify-content: flex-start; }
+            .hero-buttons { justify-content: flex-start; }
             .rating-badge { justify-content: flex-start; }
             .hero-card { max-width: 100%; }
             .info-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
             .order-wrap { justify-content: space-between; text-align: left; padding: 40px 36px; }
             .order-wrap .btns { justify-content: flex-end; }
-            .menu-grid { grid-template-columns: repeat(3, 1fr); }
+            .menu-grid { grid-template-columns: 1fr 1fr; }
+            .food-showcase { grid-template-columns: repeat(3, 1fr); gap: 20px; }
         }
         @media (min-width: 1024px) {
             .hero-content h1 { font-size: 5rem; }
@@ -669,29 +819,42 @@
             .hero-card .info-line .label { min-width: 70px; }
             .container { padding: 0 28px; }
             .order-wrap { padding: 48px 44px; }
+            .menu-grid { grid-template-columns: 1fr 1fr; }
         }
         @media (max-width: 480px) {
-            .hero-card .info-line .label { min-width: 45px; font-size: 0.65rem; }
-            .hero-card .info-line .value { font-size: 0.7rem; }
+            .hero-card .info-line .label { min-width: 40px; font-size: 0.6rem; }
+            .hero-card .info-line .value { font-size: 0.65rem; }
             .hero-card .info-line { gap: 8px; padding: 8px 0; }
-            .hero-card { padding: 18px 14px; border-radius: 20px; border-width: 2px; }
+            .hero-card { padding: 16px 12px; border-radius: 18px; border-width: 2px; }
             .btn-gold, .btn-outline-gold {
-                padding: 12px 20px;
-                font-size: 0.8rem;
+                padding: 10px 18px;
+                font-size: 0.75rem;
                 width: 100%;
                 justify-content: center;
             }
-            .order-wrap .btns a { width: 100%; justify-content: center; padding: 10px 16px; }
+            .order-wrap .btns a { width: 100%; justify-content: center; padding: 10px 14px; font-size: 0.7rem; }
             .menu-grid { grid-template-columns: 1fr; }
             .features-grid { grid-template-columns: 1fr 1fr; }
-            .feature-badge { padding: 8px 6px; font-size: 0.65rem; }
+            .feature-badge { padding: 8px 6px; font-size: 0.6rem; }
+            .food-showcase { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .food-item .food-img { height: 80px; }
+            .food-item { padding: 10px 8px; }
+            .menu-item .menu-img { width: 50px; height: 50px; }
             #loader .loader-ring { width: 60px; height: 60px; }
             #loader .loader-ring::after { font-size: 1.4rem; }
-            .hero-content h1 { font-size: 2rem; }
+            .hero-content h1 { font-size: 1.8rem; }
+            .hero-content .desc { font-size: 0.75rem; }
+            .section-title { font-size: 1.4rem; }
         }
     </style>
 </head>
 <body>
+
+<!-- ─── LIGHTBOX ─── -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="close-btn" onclick="closeLightbox()">✕</span>
+    <img id="lightbox-img" src="" alt="Full view" />
+</div>
 
 <!-- ─── PARTICLES ─── -->
 <div class="particles" id="particles"></div>
@@ -705,7 +868,8 @@
 
 <!-- ─── HERO ─── -->
 <section class="hero">
-    <div class="hero-bg-glow"></div>
+    <!-- ─── REST.JPG BACKGROUND IMAGE (OPACITY 0.2, HOVER PE CLEAR) ─── -->
+    <div class="hero-bg-image"></div>
     <div class="hero-bg-glow"></div>
     <div class="hero-bg-glow"></div>
     <div class="container">
@@ -735,21 +899,112 @@
 <!-- ─── MAIN ─── -->
 <div class="container">
 
+    <!-- FOOD SHOWCASE -->
+    <section style="margin-top: 30px;">
+        <div class="reveal">
+            <span class="section-label">— Signature Dishes —</span>
+            <h2 class="section-title">Our <span class="highlight">Specials</span></h2>
+        </div>
+        <div class="food-showcase">
+            <div class="food-item reveal delay-1" onclick="openLightbox('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&h=600&fit=crop')">
+                <div class="glow-ring"></div>
+              <img class="food-img"
+src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=300&h=200&fit=crop"
+alt="Cappuccino"
+loading="lazy" />
+                <div class="food-name">Classic Cappuccino</div>
+                <div class="food-price">₹180</div>
+            </div>
+            <div class="food-item reveal delay-2" onclick="openLightbox('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&h=600&fit=crop')">
+                <div class="glow-ring"></div>
+                <img class="food-img" src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=300&h=200&fit=crop" alt="Pasta" loading="lazy" />
+                <div class="food-name">Pesto Pasta</div>
+                <div class="food-price">₹320</div>
+            </div>
+            <div class="food-item reveal delay-3" onclick="openLightbox('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&h=600&fit=crop')">
+                <div class="glow-ring"></div>
+                <img class="food-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&h=200&fit=crop" alt="Salad" loading="lazy" />
+                <div class="food-name">Royal Garden Salad</div>
+                <div class="food-price">₹280</div>
+            </div>
+            <div class="food-item reveal delay-2" onclick="openLightbox('https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&h=600&fit=crop')">
+                <div class="glow-ring"></div>
+                <img class="food-img" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=300&h=200&fit=crop" alt="Cake" loading="lazy" />
+                <div class="food-name">Red Velvet Cake</div>
+                <div class="food-price">₹220</div>
+            </div>
+            <div class="food-item reveal delay-3" onclick="openLightbox('burger.jpg')">
+                <div class="glow-ring"></div>
+                <img class="food-img" src="burger.jpg" alt="Burger" loading="lazy" />
+                <div class="food-name">Signature Burger</div>
+                <div class="food-price">₹350</div>
+            </div>
+            <div class="food-item reveal delay-4" onclick="openLightbox('iced lemon tea.jpg')">
+                <div class="glow-ring"></div>
+                <img class="food-img" src="iced lemon tea.jpg" alt="Iced Tea" loading="lazy" />
+                <div class="food-name">Iced Lemon Tea</div>
+                <div class="food-price">₹160</div>
+            </div>
+        </div>
+    </section>
+
     <!-- MENU -->
-    <section id="menu" style="margin-top: 50px;">
+    <section id="menu" style="margin-top: 30px;">
         <div class="reveal">
             <span class="section-label">— Sip &amp; Savor —</span>
             <h2 class="section-title">Our <span class="highlight">Favourites</span></h2>
         </div>
         <div class="menu-grid">
-            <div class="menu-item reveal delay-1"><span class="name">☕ Classic Cappuccino</span><span class="price">₹180</span></div>
-            <div class="menu-item reveal delay-2"><span class="name">🍝 Pesto Pasta</span><span class="price">₹320</span></div>
-            <div class="menu-item reveal delay-3"><span class="name">🥗 Royal Garden Salad</span><span class="price">₹280</span></div>
-            <div class="menu-item reveal delay-2"><span class="name">🧁 Red Velvet Cake</span><span class="price">₹220</span></div>
-            <div class="menu-item reveal delay-3"><span class="name">🍔 Signature Burger</span><span class="price">₹350</span></div>
-            <div class="menu-item reveal delay-4"><span class="name">🍹 Iced Lemon Tea</span><span class="price">₹160</span></div>
+            <div class="menu-item reveal delay-1">
+                <img class="menu-img" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=100&h=100&fit=crop" alt="Cappuccino" loading="lazy" onclick="event.stopPropagation(); openLightbox('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&h=600&fit=crop')" />
+                <div class="menu-info">
+                    <span class="menu-name">☕ Classic Cappuccino</span>
+                    <span class="menu-desc">Rich espresso with creamy steamed milk</span>
+                </div>
+                <span class="menu-price">₹180</span>
+            </div>
+            <div class="menu-item reveal delay-2">
+                <img class="menu-img" src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=100&h=100&fit=crop" alt="Pasta" loading="lazy" onclick="event.stopPropagation(); openLightbox('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&h=600&fit=crop')" />
+                <div class="menu-info">
+                    <span class="menu-name">🍝 Pesto Pasta</span>
+                    <span class="menu-desc">Basil pesto with cherry tomatoes</span>
+                </div>
+                <span class="menu-price">₹320</span>
+            </div>
+            <div class="menu-item reveal delay-3">
+                <img class="menu-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=100&h=100&fit=crop" alt="Salad" loading="lazy" onclick="event.stopPropagation(); openLightbox('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&h=600&fit=crop')" />
+                <div class="menu-info">
+                    <span class="menu-name">🥗 Royal Garden Salad</span>
+                    <span class="menu-desc">Fresh greens with balsamic glaze</span>
+                </div>
+                <span class="menu-price">₹280</span>
+            </div>
+            <div class="menu-item reveal delay-2">
+                <img class="menu-img" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=100&h=100&fit=crop" alt="Cake" loading="lazy" onclick="event.stopPropagation(); openLightbox('https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&h=600&fit=crop')" />
+                <div class="menu-info">
+                    <span class="menu-name">🧁 Red Velvet Cake</span>
+                    <span class="menu-desc">Moist velvet cake with cream cheese</span>
+                </div>
+                <span class="menu-price">₹220</span>
+            </div>
+            <div class="menu-item reveal delay-3">
+                <img class="menu-img" src="burger.jpg" alt="Burger" loading="lazy" onclick="event.stopPropagation(); openLightbox('burger.jpg')" />
+                <div class="menu-info">
+                    <span class="menu-name">🍔 Signature Burger</span>
+                    <span class="menu-desc">Angus beef with caramelized onions</span>
+                </div>
+                <span class="menu-price">₹350</span>
+            </div>
+            <div class="menu-item reveal delay-4">
+                <img class="menu-img" src="iced lemon tea.jpg" alt="Iced Tea" loading="lazy" onclick="event.stopPropagation(); openLightbox('iced lemon tea.jpg')" />
+                <div class="menu-info">
+                    <span class="menu-name">🍹 Iced Lemon Tea</span>
+                    <span class="menu-desc">Fresh brewed with mint & lemon</span>
+                </div>
+                <span class="menu-price">₹160</span>
+            </div>
         </div>
-        <p style="margin-top:8px; color:#8a7a6a; font-size:clamp(0.7rem, 1.4vw, 0.8rem);"><i class="fas fa-chevron-right" style="color:#d4a457;"></i> Full menu in-store &amp; on Zomato / Swiggy</p>
+        <p style="margin-top:8px; color:#8a7a6a; font-size:clamp(0.65rem, 1.4vw, 0.8rem);"><i class="fas fa-chevron-right" style="color:#d4a457;"></i> Full menu in-store &amp; on Zomato / Swiggy</p>
     </section>
 
     <!-- FEATURES -->
@@ -805,7 +1060,7 @@
 <footer class="footer">
     <div class="container">
         <p><i class="fas fa-heart"></i> Designed with passion for <strong>The Royal Cafe</strong> — Hazratganj, Lucknow</p>
-        <p style="font-size:clamp(0.6rem, 1.2vw, 0.7rem); margin-top:4px; color:#6a5a4a;">© 2026 • All rights reserved</p>
+        <p style="font-size:clamp(0.55rem, 1.2vw, 0.7rem); margin-top:4px; color:#6a5a4a;">© 2026 • All rights reserved</p>
     </div>
 </footer>
 
@@ -841,6 +1096,24 @@
         });
     }, { threshold: 0.12, rootMargin: '0px 0px -20px 0px' });
     reveals.forEach(el => observer.observe(el));
+
+    function openLightbox(src) {
+        const lightbox = document.getElementById('lightbox');
+        const img = document.getElementById('lightbox-img');
+        img.src = src;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        const lightbox = document.getElementById('lightbox');
+        lightbox.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+    });
 </script>
 
 </body>
